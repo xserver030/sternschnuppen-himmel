@@ -41,14 +41,27 @@
        @ui-render – Erzeugt eine einzelne Sternschnuppe im DOM
        ZWECK: Baut ein <div class="shooting-star"> mit CSS-Variablen
        für die Flugbahn und entfernt es nach der Animation.
+       Erweiterung: Akzeptiert optionales options-Objekt für
+       Click-to-Shoot (startX, startY, isUserTriggered).
        ---------------------------------------------------------- */
-    function spawnShootingStar() {
-        /* @logic – Generiere zufällige Flug-Parameter */
-        const startX = getRandomFloat(5, 80, 1);       // 5%–80% von links
-        const startY = getRandomFloat(5, 30, 1);       // 5%–30% von oben
+    function spawnShootingStar(options) {
+        /* @logic – Sind das Parameter für eine User-getriggerte Sternschnuppe? */
+        const isUserTriggered = options && options.isUserTriggered === true;
+
+        /* @logic – Generiere Flug-Parameter:
+           Bei User-Trigger: Start an der Klick-Position, sonst zufällig. */
+        const startX = isUserTriggered ? options.startX : getRandomFloat(5, 80, 1);
+        const startY = isUserTriggered ? options.startY : getRandomFloat(5, 30, 1);
         const angle  = getRandomInt(20, 50);            // 20°–50° Neigung
         const length = getRandomInt(60, 150);           // 60–150px Schweif
-        const speed  = getRandomInt(600, 1400);         // 600–1400ms Flugdauer
+        const speed  = isUserTriggered ? getRandomInt(400, 900) : getRandomInt(600, 1400);
+
+        /* @logic – Zielkoordinaten für Click-to-Shoot:
+           Die Sternschnuppe fliegt diagonal nach rechts-oben.
+           --target-x / --target-y werden von CSS in @keyframes shoot-from-origin
+           mit calc(--target-x * 1vw) und calc(--target-y * -1vh) verwendet. */
+        const targetX = getRandomInt(30, 60);  // 30–60vw nach rechts
+        const targetY = getRandomInt(15, 40);  // 15–40vh nach oben (CSS negiert)
 
         /* @ui-render – Erzeuge das DOM-Element */
         const star = document.createElement("div");
@@ -60,6 +73,13 @@
         star.style.setProperty("--angle", angle);
         star.style.setProperty("--length", length);
         star.style.setProperty("--duration", speed + "ms");
+
+        /* @logic – Bei User-Trigger: Zusätzliche Ziel-Variablen + goldene Klasse */
+        if (isUserTriggered) {
+            star.style.setProperty("--target-x", targetX);
+            star.style.setProperty("--target-y", targetY);
+            star.classList.add("shooting-star--clicked");
+        }
 
         /* @ui-render – Füge die Sternschnuppe dem Container hinzu */
         container.appendChild(star);
@@ -102,4 +122,25 @@
         spawnShootingStar(); // Erste Sternschnuppe
         scheduleNext();      // Danach endlose Schleife
     }, 3000);
+
+    /* ----------------------------------------------------------
+       @logic – Click-to-Shoot: Sternschnuppe per Mausklick triggern
+       ZWECK: Bei jedem Klick auf das Dokument wird eine neue
+       Sternschnuppe EXAKT an der Mausposition erzeugt.
+       Die Automatik-Schleife (scheduleNext) läuft unabhängig
+       davon weiter – kein Breaking Change!
+       ----------------------------------------------------------
+       @ui-render – Keine nativen Dialoge (Regel 10/13 eingehalten)
+       ---------------------------------------------------------- */
+    document.addEventListener("click", function (e) {
+        /* @logic – Rechne Klick-Position in Prozent um (0–100) */
+        const clickX = (e.clientX / window.innerWidth) * 100;
+        const clickY = (e.clientY / window.innerHeight) * 100;
+
+        spawnShootingStar({
+            startX: clickX,
+            startY: clickY,
+            isUserTriggered: true
+        });
+    });
 })();

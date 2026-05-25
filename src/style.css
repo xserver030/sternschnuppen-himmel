@@ -235,6 +235,8 @@ html, body {
        --start-x, --start-y, --angle, --length, --duration */
     left: calc(var(--start-x) * 1%);
     top: calc(var(--start-y) * 1%);
+    /* @bugfix – pointer-events auf dem Element selbst, damit der Container
+       Klicks trotzdem durchlassen kann (Click-to-Shoot Feature). */
     pointer-events: none;
     z-index: 20;
 }
@@ -261,6 +263,23 @@ html, body {
     z-index: -1;
 }
 
+/* @ui-render – Clicked-Variante: Goldene Farbe für user-getriggerte Sternschnuppen.
+   ZWECK: Visuelle Unterscheidung – die per Mausklick ausgelöste Sternschnuppe
+   leuchtet golden, während die automatischen weiss bleiben. */
+.shooting-star--clicked {
+    background: #ffd700;
+    box-shadow: 0 0 6px #ffd700;
+}
+
+.shooting-star--clicked::after {
+    background: linear-gradient(
+        to right,
+        rgba(255, 215, 0, 1) 0%,
+        rgba(255, 215, 0, 0.6) 30%,
+        rgba(255, 215, 0, 0) 100%
+    );
+}
+
 /* @ui-render – FLUGANIMATION: Sternschnuppe gleitet diagonal.
    ZWECK: Kombiniert Bewegung (translate) mit Rotation (rotate)
    und Verblassen (opacity) für eine natürliche Flugbahn. */
@@ -278,6 +297,34 @@ html, body {
         transform: translate(120vw, 60vh);
         opacity: 0;
     }
+}
+
+/* @ui-render – FLUGANIMATION für Click-to-Shoot.
+   ZWECK: Die Sternschnuppe startet EXAKT an der Klick-Position
+   und fliegt eine dynamische Distanz nach rechts-oben.
+   --target-x / --target-y werden von script.js gesetzt. */
+@keyframes shoot-from-origin {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        /* @logic – Von der Klick-Position aus diagonal (20°–50° nach rechts oben).
+           Die genauen Ziel-Koordinaten setzt script.js als CSS-Variablen. */
+        transform: translate(
+            calc(var(--target-x) * 1vw),
+            calc(var(--target-y) * -1vh)
+        );
+        opacity: 0;
+    }
+}
+
+/* @ui-render – Die Click-Variante nutzt die neue Animation */
+.shooting-star--clicked {
+    animation: shoot-from-origin var(--duration) linear forwards;
 }
 
 /* @ui-render – Die Animationsdauer wird dynamisch von script.js gesetzt.
