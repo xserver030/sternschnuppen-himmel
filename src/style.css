@@ -1,0 +1,287 @@
+/*
+ * @ui-render – STYLE.CSS: Sternschnuppen-Himmel
+ * ZWECK: Erzeugt einen dreidimensionalen Sternenhimmel (3 Layer)
+ * und animiert die Sternschnuppen rein über CSS @keyframes.
+ * Kein JS für die Darstellung des Himmels nötig.
+ * Einhaltung Regel 10/13: Keine window.alert, confirm, prompt!
+ */
+
+/* ============================================================
+   GRUNDLAGEN: Vollbild-Sternenhimmel
+   ============================================================ */
+
+/* @ui-render – Hintergrund: tiefes Dunkelblau wie der Nachthimmel */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    /* @ui-render – Safe-Area für Notch-Smartphones (Regel 3) */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+             env(safe-area-inset-bottom) env(safe-area-inset-left);
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #0a0e1a 0%, #02040a 100%);
+    /* @ui-render – Verhindert Textmarkierung, fühlt sich an wie eine native App (Regel 3) */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ============================================================
+   STERNSCHNUPEN-CONTAINER
+   ============================================================ */
+
+/* @ui-render – Positioniert den Container über den Stern-Layern.
+   ZWECK: Sternschnuppen erscheinen VOR den Hintergrundsternen. */
+#shooting-stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ============================================================
+   STATISCHE STERNE (3 Layer für Tiefe)
+   ============================================================ */
+
+/* @ui-render – Gemeinsame Basis für alle Stern-Layer.
+   ZWECK: Jeder Layer wird positioniert und bekommt das Funkeln. */
+[class^="stars-layer"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* @ui-render – GENERATOR-FUNKTION: Erzeugt das box-shadow-Universum.
+   ZWECK: Über mehrere tausend Pixel box-shadow werden hunderte
+   einzelne Sterne simuliert – ohne ein einziges JS-Element. */
+[class^="stars-layer"]::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+}
+
+/* @ui-render – LAYER 1: Große, helle Sterne (nah) */
+.stars-layer-1::before {
+    /* 40 zufällig positionierte Sterne, größer (2px) und heller */
+    box-shadow:
+        23vw 15vh 0 0 #fff,
+        45vw 8vh 0 0 #fff,
+        67vw 22vh 0 0 #fff,
+        12vw 35vh 0 0 #fff,
+        78vw 42vh 0 0 #fff,
+        34vw 55vh 0 0 #fff,
+        89vw 18vh 0 0 #fff,
+        5vw  68vh 0 0 #fff,
+        56vw 72vh 0 0 #fff,
+        92vw 45vh 0 0 #fff,
+        18vw 82vh 0 0 #fff,
+        40vw 90vh 0 0 #fff,
+        70vw 60vh 0 0 #fff,
+        30vw 10vh 0 0 #fff,
+        85vw 75vh 0 0 #fff,
+        15vw 48vh 0 0 #fff,
+        60vw 30vh 0 0 #fff,
+        48vw 85vh 0 0 #fff,
+        75vw 15vh 0 0 #fff,
+        10vw 95vh 0 0 #fff,
+        50vw 50vh 0 0 #ffd,
+        28vw 40vh 0 0 #fff,
+        63vw 78vh 0 0 #fff,
+        38vw 25vh 0 0 #ffd,
+        81vw 10vh 0 0 #fff,
+        7vw  58vh 0 0 #fff,
+        95vw 65vh 0 0 #fff,
+        42vw 12vh 0 0 #fff,
+        73vw 38vh 0 0 #fff,
+        20vw 88vh 0 0 #ffd,
+        55vw 62vh 0 0 #fff,
+        87vw 30vh 0 0 #fff,
+        3vw  72vh 0 0 #fff,
+        65vw 82vh 0 0 #ffd,
+        33vw 70vh 0 0 #fff,
+        90vw 52vh 0 0 #fff,
+        25vw 43vh 0 0 #fff,
+        77vw 28vh 0 0 #ffd,
+        13vw 40vh 0 0 #fff,
+        58vw 58vh 0 0 #fff;
+    width: 2px;
+    height: 2px;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+/* @ui-render – LAYER 2: Mittelgroße Sterne (mittlere Distanz) */
+.stars-layer-2::before {
+    box-shadow:
+        8vw  22vh 0 0.5px rgba(255,255,255,0.7),
+        35vw 12vh 0 0.5px rgba(255,255,255,0.7),
+        72vw 32vh 0 0.5px rgba(255,255,255,0.7),
+        15vw 50vh 0 0.5px rgba(255,255,255,0.7),
+        82vw 28vh 0 0.5px rgba(255,255,255,0.7),
+        45vw 65vh 0 0.5px rgba(255,255,255,0.7),
+        10vw 75vh 0 0.5px rgba(255,255,255,0.7),
+        60vw 48vh 0 0.5px rgba(255,255,255,0.7),
+        25vw 18vh 0 0.5px rgba(255,255,255,0.7),
+        90vw 82vh 0 0.5px rgba(255,255,255,0.7),
+        50vw 35vh 0 0.5px rgba(255,255,255,0.7),
+        30vw 92vh 0 0.5px rgba(255,255,255,0.7),
+        78vw 55vh 0 0.5px rgba(255,255,255,0.7),
+        5vw  40vh 0 0.5px rgba(255,255,255,0.7),
+        68vw 70vh 0 0.5px rgba(255,255,255,0.7),
+        42vw 8vh  0 0.5px rgba(255,255,255,0.7),
+        88vw 62vh 0 0.5px rgba(255,255,255,0.7),
+        20vw 45vh 0 0.5px rgba(255,255,255,0.7),
+        55vw 20vh 0 0.5px rgba(255,255,255,0.7),
+        75vw 88vh 0 0.5px rgba(255,255,255,0.7),
+        12vw 60vh 0 0.5px rgba(255,255,255,0.7),
+        65vw 42vh 0 0.5px rgba(255,255,255,0.7),
+        38vw 30vh 0 0.5px rgba(255,255,255,0.7),
+        85vw 15vh 0 0.5px rgba(255,255,255,0.7),
+        3vw  85vh 0 0.5px rgba(255,255,255,0.7),
+        48vw 72vh 0 0.5px rgba(255,255,255,0.7),
+        70vw 5vh  0 0.5px rgba(255,255,255,0.7),
+        33vw 78vh 0 0.5px rgba(255,255,255,0.7),
+        80vw 48vh 0 0.5px rgba(255,255,255,0.7),
+        18vw 28vh 0 0.5px rgba(255,255,255,0.7),
+        58vw 95vh 0 0.5px rgba(255,255,255,0.7),
+        28vw 52vh 0 0.5px rgba(255,255,255,0.7),
+        95vw 38vh 0 0.5px rgba(255,255,255,0.7),
+        63vw 68vh 0 0.5px rgba(255,255,255,0.7),
+        22vw 15vh 0 0.5px rgba(255,255,255,0.7),
+        73vw 58vh 0 0.5px rgba(255,255,255,0.7);
+    width: 1.5px;
+    height: 1.5px;
+    animation: twinkle 4s ease-in-out infinite 1s;
+}
+
+/* @ui-render – LAYER 3: Kleine, schwache Sterne (sehr weit weg) */
+.stars-layer-3::before {
+    box-shadow:
+        22vw 5vh  0 0 rgba(255,255,255,0.4),
+        48vw 28vh 0 0 rgba(255,255,255,0.4),
+        75vw 48vh 0 0 rgba(255,255,255,0.4),
+        10vw 62vh 0 0 rgba(255,255,255,0.4),
+        55vw 78vh 0 0 rgba(255,255,255,0.4),
+        30vw 15vh 0 0 rgba(255,255,255,0.4),
+        88vw 40vh 0 0 rgba(255,255,255,0.4),
+        40vw 85vh 0 0 rgba(255,255,255,0.4),
+        65vw 22vh 0 0 rgba(255,255,255,0.4),
+        5vw  50vh 0 0 rgba(255,255,255,0.4),
+        80vw 70vh 0 0 rgba(255,255,255,0.4),
+        35vw 45vh 0 0 rgba(255,255,255,0.4),
+        92vw 18vh 0 0 rgba(255,255,255,0.4),
+        15vw 72vh 0 0 rgba(255,255,255,0.4),
+        60vw 35vh 0 0 rgba(255,255,255,0.4),
+        25vw 90vh 0 0 rgba(255,255,255,0.4),
+        70vw 55vh 0 0 rgba(255,255,255,0.4),
+        8vw  30vh 0 0 rgba(255,255,255,0.4),
+        50vw 10vh 0 0 rgba(255,255,255,0.4),
+        78vw 80vh 0 0 rgba(255,255,255,0.4),
+        18vw 42vh 0 0 rgba(255,255,255,0.4),
+        68vw 62vh 0 0 rgba(255,255,255,0.4),
+        42vw 75vh 0 0 rgba(255,255,255,0.4),
+        85vw 25vh 0 0 rgba(255,255,255,0.4),
+        3vw  88vh 0 0 rgba(255,255,255,0.4),
+        58vw 48vh 0 0 rgba(255,255,255,0.4),
+        38vw 65vh 0 0 rgba(255,255,255,0.4),
+        95vw 55vh 0 0 rgba(255,255,255,0.4),
+        45vw 20vh 0 0 rgba(255,255,255,0.4),
+        72vw 75vh 0 0 rgba(255,255,255,0.4),
+        12vw 95vh 0 0 rgba(255,255,255,0.4),
+        52vw 68vh 0 0 rgba(255,255,255,0.4),
+        82vw 12vh 0 0 rgba(255,255,255,0.4),
+        28vw 58vh 0 0 rgba(255,255,255,0.4),
+        63vw 32vh 0 0 rgba(255,255,255,0.4);
+    width: 1px;
+    height: 1px;
+    animation: twinkle 5s ease-in-out infinite 2s;
+}
+
+/* @ui-render – FUNKELN: Lässt die Sterne sanft pulsieren.
+   ZWECK: Erzeugt Bewegung im statischen Himmel, ohne dass
+   sich die Position der Sterne ändert. */
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+}
+
+/* ============================================================
+   STERNSCHNUPPE: Das visuelle Element
+   ============================================================ */
+
+/* @ui-render – Sternschnuppe: Ein runder Kopf + linearer Schweif.
+   ZWECK: Der Schweif wird über einen Verlauf (linear-gradient)
+   simuliert. Die Flugbahn wird über CSS-Variablen gesteuert,
+   die von script.js gesetzt werden. */
+.shooting-star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    /* @logic – Die Flugbahn kommt von script.js als CSS-Variablen:
+       --start-x, --start-y, --angle, --length, --duration */
+    left: calc(var(--start-x) * 1%);
+    top: calc(var(--start-y) * 1%);
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* @ui-render – Der leuchtende Schweif der Sternschnuppe */
+.shooting-star::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--length) * 1px);
+    height: 2px;
+    /* @logic – Schweif: von Weiß (Kopf) zu transparent (Ende) */
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0.6) 30%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform-origin: left center;
+    /* @logic – Rotation um die linke Mitte = Neigungswinkel */
+    transform: rotate(calc(var(--angle) * 1deg)) translateX(-50%);
+    border-radius: 1px;
+    z-index: -1;
+}
+
+/* @ui-render – FLUGANIMATION: Sternschnuppe gleitet diagonal.
+   ZWECK: Kombiniert Bewegung (translate) mit Rotation (rotate)
+   und Verblassen (opacity) für eine natürliche Flugbahn. */
+@keyframes shoot {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        /* @logic – Ziel: 120% nach rechts und 60% nach unten.
+           Die genaue Distanz variiert über die Flugdauer. */
+        transform: translate(120vw, 60vh);
+        opacity: 0;
+    }
+}
+
+/* @ui-render – Die Animationsdauer wird dynamisch von script.js gesetzt.
+   ZWECK: Jede Sternschnuppe bekommt eine eigene Geschwindigkeit. */
+.shooting-star {
+    animation: shoot var(--duration) linear forwards;
+}

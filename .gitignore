@@ -1,0 +1,11 @@
+# @config – .gitignore: Ausschlüsse für Open-Source-Publikation
+# ZWECK: Schützt lokale Konfiguration und interne Logs vor Versehen.
+
+# Lokale Umgebungsvariablen (enthält ports, Pfade, Secrets)
+.env
+
+# Globaler System-Symlink (zeigt auf lokales _GLOBAL_SYSTEM)
+_system
+
+# Interne Logbücher (enthalten ggf. IPs und Systemdetails)
+docs/logs/

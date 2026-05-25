@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- @ui-render – HTML-Grundgerüst: Sternschnuppen-Himmel -->
+<!-- ZWECK: Minimales HTML5-Dokument. Lädt CSS und JS.
+     Der gesamte visuelle Inhalt wird über CSS-Sterne + JS-Sternschnuppen dynamisch erzeugt. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <!-- @ui-render – Viewport für mobile Geräte inkl. Safe-Areas (Notch-Support) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sternschnuppen-Himmel</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- @ui-render – Statischer Sternenhimmel (CSS-only) -->
+    <!-- ZWECK: Drei übereinanderliegende Stern-Layer erzeugen Tiefe.
+         Jeder Layer wird via CSS ::before generiert. Kein JS nötig. -->
+    <div class="stars-layer-1" aria-hidden="true"></div>
+    <div class="stars-layer-2" aria-hidden="true"></div>
+    <div class="stars-layer-3" aria-hidden="true"></div>
+
+    <!-- @ui-render – Behälter für dynamisch erzeugte Sternschnuppen -->
+    <!-- ZWECK: JS fügt hier <div class="shooting-star">-Elemente ein. -->
+    <div id="shooting-stars-container" aria-live="polite"></div>
+
+    <!-- @logic – JavaScript: Zufalls-Timer + Sternschnuppen-Spawner -->
+    <script src="script.js"></script>
+</body>
+</html>

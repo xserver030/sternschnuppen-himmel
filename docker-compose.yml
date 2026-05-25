@@ -1,0 +1,17 @@
+# @config – Docker Compose: Sternschnuppen-Himmel
+# ZWECK: Startet einen extrem leichtgewichtigen Nginx Alpine Container,
+# der den statischen Sternenhimmel ausliefert.
+# WICHTIG: docker compose BEFEHLE NUR aus diesem Verzeichnis ausführen! (Regel 9)
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: sternschnuppen-himmel
+    ports:
+      - "${HOST_PORT}:80"
+    volumes:
+      # @config – src/ wird read-only ins Web-Root des Containers gemountet
+      - ./src:/usr/share/nginx/html:ro
+      # @config – Eigene Nginx-Konfiguration (minimal)
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
